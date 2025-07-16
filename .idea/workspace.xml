@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="imported dataset, reshaped into required shape, initialized network variables">
+    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="did forward prop, researching backprop">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/simple_network.py" beforeDir="false" afterPath="$PROJECT_DIR$/simple_network.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -71,20 +70,44 @@
       <option name="project" value="LOCAL" />
       <updated>1752687791611</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="did forward prop, researching backprop">
+      <option name="closed" value="true" />
+      <created>1752697262166</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1752697262166</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="imported dataset, reshaped into required shape, initialized network variables" />
-    <option name="LAST_COMMIT_MESSAGE" value="imported dataset, reshaped into required shape, initialized network variables" />
+    <MESSAGE value="did forward prop, researching backprop" />
+    <option name="LAST_COMMIT_MESSAGE" value="did forward prop, researching backprop" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>85</line>
+          <line>87</line>
           <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>125</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>122</line>
+          <option name="timeStamp" value="24" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>96</line>
+          <option name="timeStamp" value="25" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

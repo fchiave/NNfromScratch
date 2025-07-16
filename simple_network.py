@@ -53,6 +53,8 @@ def cross_entropy_loss_derivative(y, p):
     # need to do work here
     return y * np.log(p) + (1 - y) *np.log(1 - p)
 
+
+
 def work(X_train, y_train):
     inp = X_train
 
@@ -64,11 +66,11 @@ def work(X_train, y_train):
     y = y_train[0]
 
     W1 = np.random.rand(n, m) * 0.001  # Initialize random weight array for first layer according to input and network shape
-    #b1 = np.random.rand(1, m)  # Initialize random bias vector for first layer according to network shape
     b1 = np.zeros((1,m))    # Initialize zero bias vector for first layer according to network shape
 
+
+
     W2 = np.random.rand(m, p) * 0.001  # Initialize random weight array for second layer according to network shape
-    #b2 = np.random.rand(1, p)  # Initialize random bias vector for second layer according to network shape
     b2 = np.zeros((1,p))    # Initialize zero bias vector for second layer according to network shape
     # for simplicity, starting with only one input image
 
@@ -86,7 +88,38 @@ def work(X_train, y_train):
     loss = cross_entropy_loss(y, a2)
 
     # Compute gradient of loss for each weight and bias
+    dW2 = np.zeros((m, p))  # Initialize gradient matrix for final layer weights
+    db2 = np.zeros((1, p))  # Initialize gradient vector for final layer biases
+
+    for neuron_idx in range(p):
+        for weight_idx in range(m):
+            # Calculate the gradient based on the loss function
+            # Derivative of Loss function with respect to activations of final layer
+            dL = -y[neuron_idx]/a2[0][neuron_idx] + (1-y[neuron_idx])/(1-a2[0][neuron_idx])
+            # Derivative of activations of final layer with respect to z (stuff inside the activation function)
+            da = a2[0][neuron_idx] * (1 - a2[0][neuron_idx])
+            # Derivative of z (stuff inside the activation function) with respect to weight from weight_idx to neuron_idx
+            dz = a1[0][weight_idx]
+
+            # Combine to get weight gradient and bias gradient
+            wg = dL * da * dz
+            bg = dL * da
+
+            dW2[weight_idx][neuron_idx] = wg
+            db2[0][neuron_idx] = bg
+
+            # OR if we simplify equations
+            error_term = a2[0][neuron_idx] - y[neuron_idx]
+
+            activation = a1[0][neuron_idx]
+
+            wg = error_term * activation
+            bg = error_term
 
 
+            dW2[weight_idx][neuron_idx] = wg
+            db2[0][neuron_idx] = bg
+
+    print(dW2)
 if __name__ == "__main__":
     main()
