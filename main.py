@@ -17,6 +17,15 @@ with open("dataset/working_dataset", "rb") as input_file:
     (X_train, y_train) = pkl.load(input_file)
 input_file.close()
 
+# Format Data as Input
+
+# Reformat data into input shape [1, n]
+X_train_flat = X_train.reshape(X_train.shape[0], -1)
+
+simple_network.work(X_train_flat, y_train)
+
+
+'''
 # Print 4 images in a row
 plt.figure(figsize=(10, 5))
 for i in range(4):
@@ -26,10 +35,4 @@ for i in range(4):
     plt.axis('off')
 plt.tight_layout()
 plt.show()
-
-# Format Data as Input
-
-# Reformat data into input shape [1, n]
-X_train_flat = X_train.reshape(X_train.shape[0], -1)
-
-simple_network.work(X_train_flat, y_train)
+'''
