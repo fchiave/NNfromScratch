@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="first layer of backprop - unsimplified and simplified - nested loops">
+    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="thinking about how each part of the differential works, done for the day">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/simple_network.py" beforeDir="false" afterPath="$PROJECT_DIR$/simple_network.py" afterDir="false" />
     </list>
@@ -23,24 +23,24 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 0
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
   <component name="ProjectId" id="2zxmxJKjN7J94xfV07QOrA9qXuv" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.main.executor": "Debug",
-    "Python.simple_network.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "vcs.Git"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.main.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.simple_network.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Felipe\PycharmProjects\NNfromScratch" />
@@ -86,7 +86,15 @@
       <option name="project" value="LOCAL" />
       <updated>1752700360408</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="thinking about how each part of the differential works, done for the day">
+      <option name="closed" value="true" />
+      <created>1752717835609</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1752717835609</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -104,7 +112,8 @@
     <MESSAGE value="imported dataset, reshaped into required shape, initialized network variables" />
     <MESSAGE value="did forward prop, researching backprop" />
     <MESSAGE value="first layer of backprop - unsimplified and simplified - nested loops" />
-    <option name="LAST_COMMIT_MESSAGE" value="first layer of backprop - unsimplified and simplified - nested loops" />
+    <MESSAGE value="thinking about how each part of the differential works, done for the day" />
+    <option name="LAST_COMMIT_MESSAGE" value="thinking about how each part of the differential works, done for the day" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -116,18 +125,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>125</line>
-          <option name="timeStamp" value="19" />
+          <line>107</line>
+          <option name="timeStamp" value="28" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>122</line>
-          <option name="timeStamp" value="24" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>96</line>
-          <option name="timeStamp" value="26" />
+          <line>80</line>
+          <option name="timeStamp" value="29" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
