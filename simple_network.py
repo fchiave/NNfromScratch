@@ -20,7 +20,7 @@ def preprocess_data(X, y):
     # Normalize data from 0-1 from 0-255
     X = X.astype(np.float32) / 255.0
     # Reformat data into input shape [1, n]
-    X = X.reshape(X.shape[0], 1, -1)
+    X = X.reshape(X.shape[0], -1)
 
     # One-hot encode data for training labels
     num_classes = 10
@@ -60,59 +60,62 @@ def relu_derivative(z):
 
 
 def work(X_train, y_train):
-
-    inp = X_train
-
-    n = X_train.shape[2]  # 0th layer has X_train.shape[2] neurons (784 for this example)
+    n = X_train.shape[1]  # 0th layer has X_train.shape[1] neurons (784 for this example)
     m = 32  # First layer has 32 neurons
     p = 10  # Final layer has 10 neurons
 
-    a0 = inp[0]  # Set working data while I learn
-    y = y_train[0]
+    # Initialize random weight array for first layer according to input and network shape
+    W1 = np.random.rand(n, m) * 0.001
+    # Initialize zero bias vector for first layer according to network shape
+    b1 = np.zeros((1, m))
 
-    W1 = np.random.rand(n,
-                        m) * 0.001  # Initialize random weight array for first layer according to input and network shape
-    b1 = np.zeros((1, m))  # Initialize zero bias vector for first layer according to network shape
-
-    W2 = np.random.rand(m, p) * 0.001  # Initialize random weight array for second layer according to network shape
-    b2 = np.zeros((1, p))  # Initialize zero bias vector for second layer according to network shape
-
-    # for simplicity, starting with only one input image
+    # Initialize random weight array for second layer according to network shape
+    W2 = np.random.rand(m, p) * 0.001
+    # Initialize zero bias vector for second layer according to network shape
+    b2 = np.zeros((1, p))
 
     epochs = 200
     learning_rate = 0.01
-    batch_size = 1
+    batch_size = 10
+    N = X_train.shape[0]
 
     loss = []
 
     for epoch in range(epochs):
-        ### Forward Pass
+        print(epoch)
+        for i in range(0, N, batch_size):
+            ### Get training batch
 
-        z1, a1, z2, a2 = forward_pass(a0, W1, b1, W2, b2)
+            a0 = X_train[i:i + batch_size]
+            y = y_train[i:i + batch_size]
 
-        # Calculate loss on outputs
-        loss.append(np.mean(cross_entropy_loss(y, a2)))
+            ### Forward Pass
 
-        ### Backpropagation
+            z1, a1, z2, a2 = forward_pass(a0, W1, b1, W2, b2)
 
-        gW2, gb2, gW1, gb1 = backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y)
+            # Calculate loss on outputs
+            loss.append(np.mean(cross_entropy_loss(y, a2)))
 
-        ### Update weights scaled by learning_rate as per backpropagation calculations
+            ### Backpropagation
 
-        W1, b1, W2, b2 = update_weights_and_biases(W1, b1, W2, b2, gW1, gb1, gW2, gb2, learning_rate)
+            gW2, gb2, gW1, gb1 = backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y)
+
+            ### Update weights scaled by learning_rate as per backpropagation calculations
+
+            W1, b1, W2, b2 = update_weights_and_biases(W1, b1, W2, b2, gW1, gb1, gW2, gb2, learning_rate)
 
     plt.plot(range(len(loss)), loss)
-    plt.xlabel("Epoch")
+    plt.xlabel("Batch Number")
     plt.ylabel("Average Loss")
     plt.show()
 
 
 def forward_pass(a0, W1, b1, W2, b2):
-    # use relu to get activation values of first layer - shape [1, m]
+    # use relu to get activation values of first layer - shape [batch_size, m]
     z1 = a0 @ W1 + b1
     a1 = relu(z1)
 
-    # use sigmoid to get classification focused activation values of final layer - shape [1, p]
+    # use sigmoid to get classification focused activation values of final layer - shape [batch_size, p]
     z2 = a1 @ W2 + b2
     a2 = sigmoid(z2)
 
@@ -138,10 +141,10 @@ def backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y):
     # We will separate this equation as:
     #   delta2 = Error Signal = partial deriv of Loss fn w.r.t. a2 * partial deriv of a2 w.r.t. z2
     # that simplifies nicely to:
-    delta2 = a2 - y  # Shape = [1, 10]
+    delta2 = a2 - y  # Shape = [batch_size, 10]
     # and
     #   Upstream Weight Matrix = partial deriv of z2 w.r.t. W2 = a1
-    a1 = a1  # Shape = [1, 32]
+    a1 = a1  # Shape = [batch_size, 32]
     #   Note: The partial derivative of z2 w.r.t. b2 = 1
 
     # So the gradient of Loss functions w.r.t. W2 = (where x is the outer product)
@@ -151,7 +154,8 @@ def backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y):
 
     # And the gradient of the Loss function w.r.t. b2
     #   gb2 = Error Signal * 1 = delta2 (see note above)
-    gb2 = delta2  # Shape = [1, 10]
+    # then we average across the entire batch
+    gb2 = np.mean(delta2, axis=0, keepdims=True)  # Shape = [1, 10]
 
     ## Gradient for W1 and b1
 
@@ -163,12 +167,12 @@ def backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y):
     #       partial deriv of Loss fn w.r.t. a1:
     partial_L_a1 = delta2 @ W2.T  # Shape = [1, 32]
     #       And the partial deriv of a1 w.r.t. z1:
-    partial_a1_z1 = relu_derivative(z1)  # Shape = [1, 32]
+    partial_a1_z1 = relu_derivative(z1)  # Shape = [batch_size, 32]
     #   All together:
-    delta1 = partial_L_a1 * partial_a1_z1  # Shape = [1, 32]
+    delta1 = partial_L_a1 * partial_a1_z1  # Shape = [batch_size, 32]
     # and
     #   Upstream Weight Matrix = partial deriv of z1 w.r.t. W1 = a0
-    a0 = a0  # Shape = [1, 784]
+    a0 = a0  # Shape = [batch_size, 784]
     #   Note: The partial derivative of z1 w.r.t. b1 = 1
 
     # So the gradient of Loss functions w.r.t. W1 = (where x is the outer product)
@@ -178,7 +182,8 @@ def backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y):
 
     # And the gradient of the Loss function w.r.t. b1 = (because the part deriv of z fn w.r.t. biases = 1)
     #   gb1 = Error Signal * 1 = delta1
-    gb1 = delta1  # Shape = [1, 32]
+    # then we average across the entire batch
+    gb1 = np.mean(delta1, axis=0, keepdims=True)  # Shape = [1, 32]
 
     return gW2, gb2, gW1, gb1
 
