@@ -8,13 +8,18 @@ def main():
 
     # Using subset of mnist data set from keras.datasets
     with open("dataset/working_dataset", "rb") as input_file:
-        (X_train, y_train) = pkl.load(input_file)
+        (X_train, y_train), (X_test, y_test) = pkl.load(input_file)
     input_file.close()
 
-    X_train, y_train = preprocess_data(X_train, y_train)
+    #X_train, y_train = preprocess_data(X_train, y_train)
 
-    work(X_train, y_train)
+    #train(X_train, y_train)
 
+    model = np.load("model/model.npz")
+
+    X_test, y_test = preprocess_data(X_test, y_test)
+
+    test(model, X_test, y_test)
 
 def preprocess_data(X, y):
     # Normalize data from 0-1 from 0-255
@@ -58,8 +63,22 @@ def cross_entropy_loss_derivative(y, p):
 def relu_derivative(z):
     return (z > 0).astype(float)
 
+def test(model, X_test, y_test):
+    W1 = model["W1"]
+    b1 = model["b1"]
+    W2 = model["W2"]
+    b2 = model["b2"]
 
-def work(X_train, y_train):
+    _, _, _, a2 = forward_pass(X_test, W1, b1, W2, b2)
+
+    y_pred = np.argmax(a2, axis=1)  # shape: [N]
+
+    y_true = np.argmax(y_test, axis=1)  # shape: [N]
+
+    accuracy = np.mean(y_pred == y_true)
+    print(f"Training Accuracy: {accuracy * 100:.2f}%")
+
+def train(X_train, y_train):
     n = X_train.shape[1]  # 0th layer has X_train.shape[1] neurons (784 for this example)
     m = 32  # First layer has 32 neurons
     p = 10  # Final layer has 10 neurons
@@ -103,6 +122,9 @@ def work(X_train, y_train):
             ### Update weights scaled by learning_rate as per backpropagation calculations
 
             W1, b1, W2, b2 = update_weights_and_biases(W1, b1, W2, b2, gW1, gb1, gW2, gb2, learning_rate)
+
+    # Save trained model
+    np.savez("model/model.npz", W1=W1, b1=b1, W2=W2, b2=b2)
 
     plt.plot(range(len(loss)), loss)
     plt.xlabel("Batch Number")

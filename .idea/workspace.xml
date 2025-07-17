@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="implemented looping flow of algo, need to do more than one datapoint now">
+    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="full data flow working now, going to get full dataset and test">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/simple_network.py" beforeDir="false" afterPath="$PROJECT_DIR$/simple_network.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -34,7 +35,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Python.main.executor": "Debug",
+    "Python.main.executor": "Run",
     "Python.simple_network.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
@@ -43,6 +44,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Felipe\PycharmProjects\NNfromScratch\model" />
       <recent name="C:\Users\Felipe\PycharmProjects\NNfromScratch" />
     </key>
   </component>
@@ -118,7 +120,15 @@
       <option name="project" value="LOCAL" />
       <updated>1752789313992</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="full data flow working now, going to get full dataset and test">
+      <option name="closed" value="true" />
+      <created>1752790594136</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1752790594136</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -140,30 +150,41 @@
     <MESSAGE value="fixing differential order, notation online is for math, column vectors, in programming we go batch-first, row vectors, so matrix multiplication has to be flipped" />
     <MESSAGE value="backprop done, not abstracted for variable network structure yet" />
     <MESSAGE value="implemented looping flow of algo, need to do more than one datapoint now" />
-    <option name="LAST_COMMIT_MESSAGE" value="implemented looping flow of algo, need to do more than one datapoint now" />
+    <MESSAGE value="full data flow working now, going to get full dataset and test" />
+    <option name="LAST_COMMIT_MESSAGE" value="full data flow working now, going to get full dataset and test" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>106</line>
+          <line>128</line>
           <option name="timeStamp" value="33" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>76</line>
-          <option name="timeStamp" value="37" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>126</line>
+          <line>148</line>
           <option name="timeStamp" value="38" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
-          <line>157</line>
+          <line>179</line>
           <option name="timeStamp" value="39" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>71</line>
+          <option name="timeStamp" value="41" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>95</line>
+          <option name="timeStamp" value="43" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/simple_network.py</url>
+          <line>174</line>
+          <option name="timeStamp" value="44" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
