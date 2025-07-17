@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="did forward prop, researching backprop">
+    <list default="true" id="c4bdf0f4-ce8c-4ec6-a7ce-228b6f3d1709" name="Changes" comment="first layer of backprop - unsimplified and simplified - nested loops">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/simple_network.py" beforeDir="false" afterPath="$PROJECT_DIR$/simple_network.py" afterDir="false" />
     </list>
@@ -78,13 +78,33 @@
       <option name="project" value="LOCAL" />
       <updated>1752697262166</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="first layer of backprop - unsimplified and simplified - nested loops">
+      <option name="closed" value="true" />
+      <created>1752700360408</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1752700360408</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="imported dataset, reshaped into required shape, initialized network variables" />
     <MESSAGE value="did forward prop, researching backprop" />
-    <option name="LAST_COMMIT_MESSAGE" value="did forward prop, researching backprop" />
+    <MESSAGE value="first layer of backprop - unsimplified and simplified - nested loops" />
+    <option name="LAST_COMMIT_MESSAGE" value="first layer of backprop - unsimplified and simplified - nested loops" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -107,7 +127,7 @@
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/simple_network.py</url>
           <line>96</line>
-          <option name="timeStamp" value="25" />
+          <option name="timeStamp" value="26" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

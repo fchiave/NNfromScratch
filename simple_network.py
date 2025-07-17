@@ -91,6 +91,9 @@ def work(X_train, y_train):
     dW2 = np.zeros((m, p))  # Initialize gradient matrix for final layer weights
     db2 = np.zeros((1, p))  # Initialize gradient vector for final layer biases
 
+    output_errors = a2 - y
+    activations = a1
+
     for neuron_idx in range(p):
         for weight_idx in range(m):
             # Calculate the gradient based on the loss function
