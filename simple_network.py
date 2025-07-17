@@ -46,17 +46,23 @@ def sigmoid_derivative(x):
     s = sigmoid(x)
     return s * (1 - s)
 
-def cross_entropy_loss(y, p): # Cross Entropy Loss function
-    return - y * np.log(p) - (1 - y) *np.log(1 - p)
+
+def cross_entropy_loss(y, p):  # Cross Entropy Loss function
+    return - y * np.log(p) - (1 - y) * np.log(1 - p)
+
 
 def cross_entropy_loss_derivative(y, p):
     # need to do work here
-    return y * np.log(p) + (1 - y) *np.log(1 - p)
+    return y * np.log(p) + (1 - y) * np.log(1 - p)
+
 
 def relu_derivative(z):
     return (z > 0).astype(float)
 
+
 def work(X_train, y_train):
+    learning_rate = 0.01
+
     inp = X_train
 
     n = X_train.shape[2]  # 0th layer has X_train.shape[2] neurons (784 for this example)
@@ -66,11 +72,12 @@ def work(X_train, y_train):
     a0 = inp[0]  # Set working data while I learn
     y = y_train[0]
 
-    W1 = np.random.rand(n, m) * 0.001  # Initialize random weight array for first layer according to input and network shape
-    b1 = np.zeros((1,m))    # Initialize zero bias vector for first layer according to network shape
+    W1 = np.random.rand(n,
+                        m) * 0.001  # Initialize random weight array for first layer according to input and network shape
+    b1 = np.zeros((1, m))  # Initialize zero bias vector for first layer according to network shape
 
     W2 = np.random.rand(m, p) * 0.001  # Initialize random weight array for second layer according to network shape
-    b2 = np.zeros((1,p))    # Initialize zero bias vector for second layer according to network shape
+    b2 = np.zeros((1, p))  # Initialize zero bias vector for second layer according to network shape
 
     # for simplicity, starting with only one input image
 
@@ -87,64 +94,101 @@ def work(X_train, y_train):
     # Calculate loss on outputs
     loss = cross_entropy_loss(y, a2)
 
-    # Compute gradient of loss for each weight and bias
+    ### Backpropagation
 
-    ### Between the hidden layer and the final layer:
+    ## Gradient for W2 and b2
 
-    # Simplifying the gradient equations, we get:
-    #   partial deriv of the activation fn * partial deriv of Loss = a(l) - y : Shape = [1, 10]
-    out_errors2 = a2 - y
-    #   partial deriv of z fn = a(l-1) : Shape = [1, 32]
-    a1 = a1
+    # For the gradient values of the Loss function w.r.t. the second layer, we get:
+    #   gW2 = partial deriv of Loss fn w.r.t. a2 * partial deriv of a2 w.r.t. z2 * partial deriv of z2 w.r.t. W2/b2
+    # We will separate this equation as:
+    #   delta2 = Error Signal = partial deriv of Loss fn w.r.t. a2 * partial deriv of a2 w.r.t. z2
+    # that simplifies nicely to:
+    delta2 = a2 - y  # Shape = [1, 10]
+    # and
+    #   Upstream Weight Matrix = partial deriv of z2 w.r.t. W2 = a1
+    a1 = a1  # Shape = [1, 32]
+    #   Note: The partial derivative of z2 w.r.t. b2 = 1
 
-    # So the gradient of Loss functions w.r.t. weights = (where x is the outer product)
-    #   part deriv of Loss * part deriv of  activation fn * part deriv of z fn = activations x output_errors
-    dW2 = a1.T @ out_errors2 # Shape =  [32,1] * [1,10] = [32, 10]
-    # And the gradient of the Loss function w.r.t. biases = (because the part deriv of z fn w.r.t. biases = 1)
-    #   part deriv of Loss * part deriv of activation fn * 1
-    db2 = out_errors2 # Shape = [1, 10]
+    # So the gradient of Loss functions w.r.t. W2 = (where x is the outer product)
+    #   gW2 = Error Signal * Upstream Weight Matrix = delta2 x a1
+    #   because of mathematical and implementation notation conflict, this works out to:
+    gW2 = a1.T @ delta2  # Shape = [32, 10]
 
-    ### Between input layer and hidden layer:
-    out_errors1 = W2 #@
+    # And the gradient of the Loss function w.r.t. b2
+    #   gb2 = Error Signal * 1 = delta2 (see note above)
+    gb2 = delta2  # Shape = [1, 10]
 
+    ## Gradient for W1 and b1
 
+    # For the gradient values of the Loss function w.r.t. the first layer, we get:
+    #   gW1 = partial deriv of Loss fn w.r.t. a1 * partial deriv of a1 w.r.t. z1 * partial deriv of z1 w.r.t. W1/b1
+    # We will separate this equation as:
+    #   delta1 = Error Signal = partial deriv of Loss fn w.r.t. a1 * partial deriv of a1 w.r.t. z1
+    #           This does not simplify as nicely, so we must calculate the:
+    #       partial deriv of Loss fn w.r.t. a1:
+    partial_L_a1 = delta2 @ W2.T  # Shape = [1, 32]
+    #       And the partial deriv of a1 w.r.t. z1:
+    partial_a1_z1 = relu_derivative(z1)  # Shape = [1, 32]
+    #   All together:
+    delta1 = partial_L_a1 * partial_a1_z1  # Shape = [1, 32]
+    # and
+    #   Upstream Weight Matrix = partial deriv of z1 w.r.t. W1 = a0
+    a0 = a0 # Shape = [1, 784]
+    #   Note: The partial derivative of z1 w.r.t. b1 = 1
 
-    print(dW2)
-    print(db2)
+    # So the gradient of Loss functions w.r.t. W1 = (where x is the outer product)
+    #   gW1 = Error Signal * Upstream Weight Matrix = delta1 x a0
+    #   because of mathematical and implementation notation conflict, this works out to:
+    gW1 = a0.T @ delta1  # Shape = [784, 32]
 
+    # And the gradient of the Loss function w.r.t. b1 = (because the part deriv of z fn w.r.t. biases = 1)
+    #   gb1 = Error Signal * 1 = delta1
+    gb1 = delta1  # Shape = [1, 32]
 
+    ## Update weights scaled by learning_rate as per backpropagation calculations
+    # Output Layer
+    W2 -= learning_rate * gW2
+    b2 -= learning_rate * gb2
+    # Hidden Layer
+    W1 -= learning_rate * gW1
+    b1 -= learning_rate * gb1
 
 def last_layer_backprop():
-    '''
-        for neuron_idx in range(p):
-            for weight_idx in range(m):
-                # Calculate the gradient based on the loss function
-                # Derivative of Loss function with respect to activations of final layer
-                dL = -y[neuron_idx]/a2[0][neuron_idx] + (1-y[neuron_idx])/(1-a2[0][neuron_idx])
-                # Derivative of activations of final layer with respect to z (stuff inside the activation function)
-                da = a2[0][neuron_idx] * (1 - a2[0][neuron_idx])
-                # Derivative of z (stuff inside the activation function) with respect to weight from weight_idx to neuron_idx
-                dz = a1[0][weight_idx]
+    """
+    # Compute gradient of loss for each weight and bias
+    dW2 = np.zeros((m, p))
+    db2 = np.zeros((1, p))
 
-                # Combine to get weight gradient and bias gradient
-                wg = dL * da * dz
-                bg = dL * da
+    ### Between the hidden layer and the final layer:
+    for neuron_idx in range(p):
+        for weight_idx in range(m):
+            # Calculate the gradient based on the loss function
+            # Derivative of Loss function with respect to activations of final layer
+            dL = -y[neuron_idx] / a2[0][neuron_idx] + (1 - y[neuron_idx]) / (1 - a2[0][neuron_idx])
+            # Derivative of activations of final layer with respect to z (stuff inside the activation function)
+            da = a2[0][neuron_idx] * (1 - a2[0][neuron_idx])
+            # Derivative of z (stuff inside the activation function) with respect to weight from weight_idx to neuron_idx
+            dz = a1[0][weight_idx]
 
-                dW2[weight_idx][neuron_idx] = wg
-                db2[0][neuron_idx] = bg
+            # Combine to get weight gradient and bias gradient
+            wg = dL * da * dz
+            bg = dL * da
 
-                # OR if we simplify equations
-                error_term = a2[0][neuron_idx] - y[neuron_idx]
+            dW2[weight_idx][neuron_idx] = wg
+            db2[0][neuron_idx] = bg
 
-                activation = a1[0][neuron_idx]
+            # OR if we simplify equations
+            error_term = a2[0][neuron_idx] - y[neuron_idx]
 
-                wg = error_term * activation
-                bg = error_term
+            activation = a1[0][neuron_idx]
 
+            wg = error_term * activation
+            bg = error_term
 
-                dW2[weight_idx][neuron_idx] = wg
-                db2[0][neuron_idx] = bg
-        '''
+            dW2[weight_idx][neuron_idx] = wg
+            db2[0][neuron_idx] = bg
+    """
+
 
 if __name__ == "__main__":
     main()
