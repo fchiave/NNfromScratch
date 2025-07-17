@@ -1,7 +1,6 @@
-from audioop import cross
-
 import numpy as np
 import pickle as pkl
+import matplotlib.pyplot as plt
 
 
 def main():
@@ -61,7 +60,6 @@ def relu_derivative(z):
 
 
 def work(X_train, y_train):
-    learning_rate = 0.01
 
     inp = X_train
 
@@ -81,8 +79,35 @@ def work(X_train, y_train):
 
     # for simplicity, starting with only one input image
 
-    # Do calculations to get output
+    epochs = 200
+    learning_rate = 0.01
+    batch_size = 1
 
+    loss = []
+
+    for epoch in range(epochs):
+        ### Forward Pass
+
+        z1, a1, z2, a2 = forward_pass(a0, W1, b1, W2, b2)
+
+        # Calculate loss on outputs
+        loss.append(np.mean(cross_entropy_loss(y, a2)))
+
+        ### Backpropagation
+
+        gW2, gb2, gW1, gb1 = backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y)
+
+        ### Update weights scaled by learning_rate as per backpropagation calculations
+
+        W1, b1, W2, b2 = update_weights_and_biases(W1, b1, W2, b2, gW1, gb1, gW2, gb2, learning_rate)
+
+    plt.plot(range(len(loss)), loss)
+    plt.xlabel("Epoch")
+    plt.ylabel("Average Loss")
+    plt.show()
+
+
+def forward_pass(a0, W1, b1, W2, b2):
     # use relu to get activation values of first layer - shape [1, m]
     z1 = a0 @ W1 + b1
     a1 = relu(z1)
@@ -91,11 +116,21 @@ def work(X_train, y_train):
     z2 = a1 @ W2 + b2
     a2 = sigmoid(z2)
 
-    # Calculate loss on outputs
-    loss = cross_entropy_loss(y, a2)
+    return z1, a1, z2, a2
 
-    ### Backpropagation
 
+def update_weights_and_biases(W1, b1, W2, b2, gW1, gb1, gW2, gb2, learning_rate):
+    # Output Layer
+    W2 -= learning_rate * gW2
+    b2 -= learning_rate * gb2
+    # Hidden Layer
+    W1 -= learning_rate * gW1
+    b1 -= learning_rate * gb1
+
+    return W1, b1, W2, b2
+
+
+def backpropagate(a0, W1, b1, z1, a1, W2, b2, z2, a2, y):
     ## Gradient for W2 and b2
 
     # For the gradient values of the Loss function w.r.t. the second layer, we get:
@@ -133,7 +168,7 @@ def work(X_train, y_train):
     delta1 = partial_L_a1 * partial_a1_z1  # Shape = [1, 32]
     # and
     #   Upstream Weight Matrix = partial deriv of z1 w.r.t. W1 = a0
-    a0 = a0 # Shape = [1, 784]
+    a0 = a0  # Shape = [1, 784]
     #   Note: The partial derivative of z1 w.r.t. b1 = 1
 
     # So the gradient of Loss functions w.r.t. W1 = (where x is the outer product)
@@ -145,13 +180,8 @@ def work(X_train, y_train):
     #   gb1 = Error Signal * 1 = delta1
     gb1 = delta1  # Shape = [1, 32]
 
-    ## Update weights scaled by learning_rate as per backpropagation calculations
-    # Output Layer
-    W2 -= learning_rate * gW2
-    b2 -= learning_rate * gb2
-    # Hidden Layer
-    W1 -= learning_rate * gW1
-    b1 -= learning_rate * gb1
+    return gW2, gb2, gW1, gb1
+
 
 def last_layer_backprop():
     """
